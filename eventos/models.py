@@ -5,7 +5,11 @@ class eventos(models.Model):
     nombre = models.CharField(max_length=100)
     lugar = models.CharField(max_length=100)
     descripcion = models.TextField()
-    valor = models.DecimalField(help_text="Valor de la entrada en pesos")
+    valor = models.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        help_text="Valor de la entrada en pesos",
+    )
     cupos = models.PositiveBigIntegerField()
     activo = models.BooleanField(default=True)
 

@@ -1,6 +1,6 @@
 from rest_framework import mixins, viewsets
-from .models import eventos
-from .serializers import eventosSerializer
+from .models import eventos, inscripciones
+from .serializers import eventosSerializer, InscripcionesSerializer
 
 
 class eventosViewSet(mixins.ListModelMixin,
@@ -8,3 +8,12 @@ class eventosViewSet(mixins.ListModelMixin,
                      viewsets.GenericViewSet):
     queryset = eventos.objects.filter(activo=True)
     serializer_class = eventosSerializer
+
+
+class inscripcionesViewSet(mixins.ListModelMixin,
+                           mixins.CreateModelMixin,
+                           viewsets.GenericViewSet):
+
+    queryset = inscripciones.objects.all()
+    serializer_class = InscripcionesSerializer
+
