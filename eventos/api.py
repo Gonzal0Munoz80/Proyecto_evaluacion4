@@ -1,6 +1,5 @@
 from rest_framework import mixins, viewsets
 from rest_framework import permissions
-from rest_framework.permissions import IsAuthenticated
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from .models import eventos, inscripciones
 from .serializers import eventosSerializer, InscripcionesSerializer
@@ -11,7 +10,7 @@ class eventosViewSet(mixins.ListModelMixin,
                      viewsets.GenericViewSet):
     queryset = eventos.objects.filter(activo=True)
     serializer_class = eventosSerializer
-    permission_classes = [permissions.isAuthenticatedOrReadOnly]
+    permission_classes = [permissions.IsAuthenticatedOrReadOnly]
 
 
 class inscripcionesViewSet(mixins.ListModelMixin,
