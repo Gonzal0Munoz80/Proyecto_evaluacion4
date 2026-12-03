@@ -3,12 +3,12 @@ from .models import eventos, inscripciones
 
 class InscripcionesSerializer(serializers.ModelSerializer):
     evento_nombre = serializers.ReadOnlyField(source='evento.nombre')
-    correo = serializers.EmailField(write_only=True)
+    usuario = serializers.ReadOnlyField(source='usuario.username')
 
     class Meta:
         model = inscripciones
-        fields = ['id', 'evento', 'evento_nombre', 'nombre', 'correo', 'cantidad', 'creada']
-        read_only_fields = ['id', 'creada']
+        fields = ['id', 'evento', 'evento_nombre', 'usuario', 'cantidad', 'creada']
+        read_only_fields = ['id', 'usuario', 'creada']
 
     def validate_cantidad(self, valor):
         if valor < 1 or valor > 5:

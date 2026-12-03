@@ -3,20 +3,20 @@ from django.utils.formats import number_format
 from .models import eventos, inscripciones
 # Register your models here.
 
-class InscipcionesInLine(admin.TabularInline):
+class InscripcionesInline(admin.TabularInline):
     model = inscripciones
     extra = 0
-    readonly_fields = ('nombre','correo','cantidad','creada',)
+    readonly_fields = ('usuario', 'cantidad', 'creada')
 
 
 
 @admin.register(eventos)
 class EventosAdmin(admin.ModelAdmin):
-    list_display = ('nombre','lugar','descripcion','valor_en_pesos','cupos','activo','cupos_disponibles')
+    list_display = ('nombre', 'lugar', 'descripcion', 'valor_en_pesos', 'cupos', 'activo', 'cupos_disponibles')
     list_filter = ('activo', 'lugar')
-    search_fields = ('nombre','lugar')
+    search_fields = ('nombre', 'lugar')
     list_editable = ('activo',)
-    inlines = [InscipcionesInLine]
+    inlines = [InscripcionesInline]
 
     def get_form(self, request, obj=None, **kwargs):
         form = super().get_form(request, obj, **kwargs)
@@ -35,7 +35,7 @@ def disponibles(self, obj):
 
 @admin.register(inscripciones)
 class InscripcionesAdmin(admin.ModelAdmin):
-    list_display = ('evento','nombre','correo','cantidad','creada')
+    list_display = ('usuario', 'evento', 'cantidad', 'creada')
     list_filter = ('evento',)
-    search_fields = ('nombre','correo')
-    readonly_fields = ('evento','nombre','correo','cantidad','creada',)
+    search_fields = ('usuario__username', 'evento__nombre')
+    readonly_fields = ('usuario', 'evento', 'cantidad', 'creada')

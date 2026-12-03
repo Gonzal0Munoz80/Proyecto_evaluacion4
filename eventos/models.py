@@ -1,5 +1,5 @@
 from django.db import models
-
+from django.conf import settings
 # Create your models here.
 class eventos(models.Model):
     nombre = models.CharField(max_length=100)
@@ -22,14 +22,19 @@ class eventos(models.Model):
 
 
 class inscripciones(models.Model):
-    evento = models.ForeignKey(eventos,on_delete=models.CASCADE, related_name='inscripciones')
-    nombre = models.CharField(max_length=100)
-    correo = models.EmailField()
+    usuario = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="inscripciones",
+    )
+    evento = models.ForeignKey(
+        eventos,
+        on_delete=models.CASCADE,
+        related_name="inscripciones",
+    )
     cantidad = models.PositiveIntegerField(default=1)
     creada = models.DateTimeField(auto_now_add=True)
 
-
-
     def __str__(self):
-        return f"{self.nombre} - {self.evento}"
+        return f"{self.usuario} en {self.evento}"
     

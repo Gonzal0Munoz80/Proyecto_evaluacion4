@@ -1,6 +1,7 @@
 from decimal import Decimal
 
 from django.contrib.admin.sites import AdminSite
+from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.utils.formats import number_format
 from rest_framework.test import APITestCase
@@ -29,31 +30,40 @@ class ApiTests(APITestCase):
             valor=Decimal("1000"),
             cupos=3,
         )
+        self.usuario = get_user_model().objects.create_user(
+            username="ana",
+            password="prueba-segura",
+        )
 
     def test_lista_eventos(self):
         response = self.client.get("/api/eventos/")
         self.assertEqual(response.status_code, 200)
 
     def test_crea_inscripcion(self):
+        self.client.force_authenticate(user=self.usuario)
         datos = {
             "evento": self.evento.pk,
-            "nombre": "Ana",
-            "correo": "ana@correo.cl",
             "cantidad": 2,
         }
         response = self.client.post("/api/inscripciones/", datos)
         self.assertEqual(response.status_code, 201)
-        self.assertNotIn("correo", response.data)
+        self.assertEqual(response.data["usuario"], self.usuario.username)
 
     def test_rechaza_sin_cupos(self):
+        self.client.force_authenticate(user=self.usuario)
         datos = {
             "evento": self.evento.pk,
-            "nombre": "Ana",
-            "correo": "ana@correo.cl",
             "cantidad": 4,
         }
         response = self.client.post("/api/inscripciones/", datos)
         self.assertEqual(response.status_code, 400)
+
+    def test_requiere_autenticacion_para_inscribir(self):
+        response = self.client.post(
+            "/api/inscripciones/",
+            {"evento": self.evento.pk, "cantidad": 1},
+        )
+        self.assertEqual(response.status_code, 401)
 
     def test_no_permite_eliminar_eventos(self):
         response = self.client.delete("/api/eventos/")
