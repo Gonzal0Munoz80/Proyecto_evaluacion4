@@ -5,7 +5,7 @@ from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from eventos.api import eventosViewSet, inscripcionesViewSet
 router = DefaultRouter()
 router.register("eventos", eventosViewSet)
-router.register("inscripciones", inscripcionesViewSet)
+router.register("inscripciones", inscripcionesViewSet, basename="inscripcion")
 urlpatterns = [
 path("admin/", admin.site.urls),
 path("api/", include(router.urls)),
